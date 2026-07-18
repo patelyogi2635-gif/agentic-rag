@@ -1,0 +1,29 @@
+# Environments
+.venv/
+venv/
+env/
+
+# Secrets — never commit real keys
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local data / uploads
+/data/
+uploads/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes if ever mounted locally
+pgdata/
+qdrant_data/

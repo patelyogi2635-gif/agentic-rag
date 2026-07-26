@@ -27,3 +27,6 @@ Thumbs.db
 # Docker volumes if ever mounted locally
 pgdata/
 qdrant_data/
+
+eval_report.json
+api.log

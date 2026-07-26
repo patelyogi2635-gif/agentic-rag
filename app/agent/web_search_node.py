@@ -5,6 +5,7 @@ from functools import lru_cache
 from app.agent.state import AgentState, WebResult
 from app.config import settings
 from app.core.logging import get_logger
+from langfuse.decorators import observe
 
 logger = get_logger(__name__)
 
@@ -16,11 +17,13 @@ def _get_tavily_client():
     return TavilyClient(api_key=settings.tavily_api_key)
 
 
+@observe(name="search_web")
 def search_web_node(state: AgentState) -> dict:
+    search_query = state.get("search_query") or state["query"]
     client = _get_tavily_client()
     try:
         response = client.search(
-            query=state["query"],
+            query=search_query,
             max_results=settings.web_search_max_results,
             search_depth="basic",
         )

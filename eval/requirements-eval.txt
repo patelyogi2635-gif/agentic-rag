@@ -1,0 +1,32 @@
+# Eval tooling dependencies — kept in a SEPARATE venv from the main app.
+#
+# Why separate: ragas 0.2.x pins langchain-core<0.3, which directly
+# conflicts with the main app's langchain-core==0.3.29 (needed for
+# langgraph/langchain-openai in app/agent/). Eval tooling has a
+# faster-moving, heavier dependency tree than a production API — giving
+# it its own venv is the standard practice, not a workaround.
+#
+# Also pinned below ragas==0.3: as of ragas 0.4.3, there's a confirmed
+# upstream bug (github.com/vibrantlabsai/ragas/issues/2745) where an
+# import of ChatVertexAI points at a module path langchain-community
+# removed. ragas==0.2.15 predates the breakage.
+
+ragas==0.2.15
+langchain-community<0.3
+langchain-groq==0.1.9
+langchain-openai==0.1.25
+langchain-core<0.3
+datasets==5.0.0
+
+# Needed to run the agent itself during eval (same models as production,
+# pinned separately here since this venv can't share the main app's).
+qdrant-client==1.13.3
+sentence-transformers==3.1.1
+fastembed==0.3.6
+langgraph==0.2.34
+tavily-python==0.5.0
+pydantic-settings==2.5.2
+redis==5.0.8
+pypdf==4.3.1
+mem0ai==2.0.12
+langfuse==2.53.9

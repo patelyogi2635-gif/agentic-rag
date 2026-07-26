@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from app.agent.llm import invoke_structured_with_fallback
 from app.agent.state import AgentState
 from app.core.logging import get_logger
+from langfuse.decorators import observe
 
 logger = get_logger(__name__)
 
@@ -39,7 +40,7 @@ class RouteDecision(BaseModel):
     )
     reasoning: str = Field(description="One sentence explaining the choice")
 
-
+@observe(name="router")
 def router_node(state: AgentState) -> dict:
     messages = [
         SystemMessage(content=ROUTER_SYSTEM_PROMPT),

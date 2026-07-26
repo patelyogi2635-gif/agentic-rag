@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What does the document say about evaluation methodology?",
+    "ground_truth": "The system uses a hybrid evaluation pipeline combining LLM-based reasoning and RAG-based semantic similarity scoring, achieving a 0.87 Pearson correlation with human expert scores."
+  },
+  {
+    "question": "What is the second system compared to the AI-Powered Interview System in the document?",
+    "ground_truth": "Pymetrics"
+  },
+  {
+    "question": "What existing systems does the document compare the AI-Powered Interview System to?",
+    "ground_truth": "HireVue, Pymetrics, and Traditional AES (e-rater)."
+  },
+  {
+    "question": "What Pearson correlation does the system achieve with human expert scores?",
+    "ground_truth": "0.87"
+  },
+  {
+    "question": "What database does the system use to store interview data?",
+    "ground_truth": "PostgreSQL"
+  }
+]

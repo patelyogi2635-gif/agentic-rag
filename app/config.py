@@ -49,13 +49,21 @@ class Settings(BaseSettings):
     max_upload_mb: int = 25
     upload_dir: str = "/data/uploads"
 
-    # LLM: Groq is primary, Gemini is the fallback used when Groq errors
+    # LLM: Groq is primary,
     # out or times out (rate limit, outage, etc). Both are configured —
     # missing keys just mean that provider can't be used.
     groq_api_key: str = ""
     groq_model: str = "llama-3.3-70b-versatile"
-    gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.0-flash"
+
+    # Fallback provider: OpenRouter, not Gemini — OpenRouter's free-tier
+    # models (":free" suffix) require zero billing info, unlike Gemini's
+    # free tier which turned out to need a linked billing account even
+    # for $0 usage. OpenRouter is OpenAI-API-compatible, so it's used
+    # via ChatOpenAI with a custom base_url rather than a dedicated SDK.
+    openrouter_api_key: str = ""
+    openrouter_model: str = "meta-llama/llama-3.1-8b-instruct:free"
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+
     llm_temperature: float = 0.1
     llm_timeout_seconds: int = 30
 
@@ -72,6 +80,22 @@ class Settings(BaseSettings):
     # Retrieval
     retrieval_fetch_k: int = 20  # hybrid search candidates before rerank
     retrieval_top_k: int = 5  # chunks sent to the LLM after rerank
+
+    # Short-term memory (Redis) — recent conversation turns
+    redis_history_ttl_seconds: int = 3600
+    redis_history_max_turns: int = 10
+
+    # Long-term memory (Mem0 + Qdrant) — durable facts across sessions
+    mem0_api_key: str = ""
+    long_term_memory_collection: str = "long_term_memory"
+    default_user_id: str = "default_user"
+
+    # Observability (Phase 4) — Langfuse Cloud free tier by default.
+    # Empty keys mean tracing is simply skipped (Langfuse's SDK no-ops
+    # cleanly without credentials), so the app runs fine without it.
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_host: str = "https://cloud.langfuse.com"
 
     @property
     def postgres_dsn(self) -> str:
